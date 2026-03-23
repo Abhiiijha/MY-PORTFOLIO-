@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* Existing blob animation */
+@keyframes blob {
+  0% {
+    transform: scale(1);
+  }
+  33% {
+    transform: scale(1.2);
+  }
+  66% {
+    transform: scale(0.8);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-blob {
+  animation: blob 10s infinite;
+}
+
+/* NEW glowing pulse animation for profile picture */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 6px #8245ec,
+      0 0 12px #a855f7;
+  }
+  50% {
+    box-shadow:
+      0 0 10px #8245ec,
+      0 0 18px #a855f7;
+  }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite;
+}
+
+/* Smooth fade-in animations for text & image */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-fadeIn {
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fadeInUp {
+  animation: fadeInUp 1s ease forwards;
+}
+
+/* Font */
+* {
+  font-family: "Poppins", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Gradient theme variable */
+@theme {
+  --background-image-skills-gradient:
+    linear-gradient(
+      38.73deg,
+      rgba(204, 0, 187, 0.15) 0%,
+      rgba(201, 32, 184, 0) 50%
+    ),
+    linear-gradient(
+      141.27deg,
+      rgba(0, 70, 209, 0) 50%,
+      rgba(0, 70, 209, 0.15) 100%
+    );
+}
+
+/* Clip-path utilities */
+@layer utilities {
+  .clip-path-custom {
+    clip-path: polygon(0 0, 100% 0, 100% 98%, 75% 95%, 0 100%);
+  }
+  .clip-path-custom-2 {
+    clip-path: polygon(0 0, 100% 0, 100% 98%, 25% 95%, 0 100%);
+  }
+  .clip-path-custom-3 {
+    clip-path: polygon(0 0, 100% 0, 100% 98%, 75% 96%, 0 100%);
+  }
+}
